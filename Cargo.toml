@@ -1,0 +1,29 @@
+[package]
+name = "foco-kanban"
+version = "0.1.0"
+description = "Gerenciador de tarefas Kanban nativo para Windows com lembretes e atalhos rápidos"
+authors = ["Foco Kanban"]
+edition = "2021"
+
+[lib]
+name = "foco_kanban_lib"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "foco-kanban"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-winrt-notification = "0.7"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5"
+uuid = { version = "1", features = ["v4"] }
+tokio = { version = "1", features = ["time", "rt-multi-thread"] }
